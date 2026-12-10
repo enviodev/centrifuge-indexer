@@ -12,14 +12,14 @@ import {
 
 // Register dynamically deployed OnOffRampManager contracts
 indexer.contractRegister(
-  { contract: "OnOffRampManagerFactory", event: "DeployOnOffRampManager" },
+  { contract: "OnOfframpManagerFactory", event: "DeployOnOfframpManager" },
   async ({ event, context }) => {
-  context.chain.OnOffRampManager.add(event.params.manager);
+  context.chain.OnOfframpManager.add(event.params.manager);
 }
 );
 
 indexer.onEvent(
-  { contract: "OnOffRampManagerFactory", event: "DeployOnOffRampManager" },
+  { contract: "OnOfframpManagerFactory", event: "DeployOnOfframpManager" },
   async ({ event, context }) => {
   const { poolId, scId, manager } = event.params;
   const centrifugeId = getCentrifugeId(event.chainId);
@@ -42,7 +42,7 @@ indexer.onEvent(
 // --- UpdateRelayer ---
 
 indexer.onEvent(
-  { contract: "OnOffRampManager", event: "UpdateRelayer" },
+  { contract: "OnOfframpManager", event: "UpdateRelayer" },
   async ({ event, context }) => {
   const { relayer, isEnabled } = event.params;
   const centrifugeId = getCentrifugeId(event.chainId);
@@ -84,7 +84,7 @@ indexer.onEvent(
 // --- UpdateOnramp ---
 
 indexer.onEvent(
-  { contract: "OnOffRampManager", event: "UpdateOnramp" },
+  { contract: "OnOfframpManager", event: "UpdateOnramp" },
   async ({ event, context }) => {
   const { asset, isEnabled } = event.params;
   const centrifugeId = getCentrifugeId(event.chainId);
@@ -128,7 +128,7 @@ indexer.onEvent(
 // --- UpdateOfframp ---
 
 indexer.onEvent(
-  { contract: "OnOffRampManager", event: "UpdateOfframp" },
+  { contract: "OnOfframpManager", event: "UpdateOfframp" },
   async ({ event, context }) => {
   const { asset, receiver } = event.params;
   const centrifugeId = getCentrifugeId(event.chainId);

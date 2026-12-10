@@ -92,6 +92,7 @@ const _handleAddShareClass = async ({ event, context }: any) => {
   if (initialSupply === 0n) {
     try {
       const supplyStr = await context.effect(readTotalSupply, JSON.stringify({
+        chainId: event.chainId,
         tokenAddress: tokenAddress.toLowerCase(),
       }));
       initialSupply = BigInt(supplyStr);
