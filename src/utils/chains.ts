@@ -84,7 +84,6 @@ export function getChainMetadata(centrifugeId: string): {
   const chainId = chainIdByCentrifugeId[centrifugeId];
   return {
     network: chainId ? (networkNames[chainId] ?? centrifugeId) : centrifugeId,
-    chainId,
     explorer: chainId ? explorerUrls[chainId] : undefined,
     icon: chainId ? chainIcons[chainId] : undefined,
   };
